@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starry Mountain | Kashinath Sanal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0d101b;
+            color: #eeeef5;
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #24283a;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #d6c5ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            font-size: 13px;
+            color: #b9bac9;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            padding: 80px 12%;
+            background:
+                linear-gradient(90deg, #0d101b 5%, rgba(13,16,27,.85) 55%, rgba(13,16,27,.3)),
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800')
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .eyebrow {
+            color: #bba4ff;
+            letter-spacing: 4px;
+            font-size: 11px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 7vw, 78px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        h1 span {
+            color: #bba4ff;
+        }
+
+        .hero p {
+            color: #c2c3d0;
+            max-width: 520px;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            border: 1px solid #a995e8;
+            border-radius: 5px;
+            color: #e1d6ff;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .button:hover {
+            background: #a995e8;
+            color: #10101b;
+        }
+
+        section {
+            padding: 85px 12%;
+        }
+
+        .section-label {
+            color: #bba4ff;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            color: #bfc0ce;
+            max-width: 700px;
+        }
+
+        .interests {
+            background: #121625;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .card {
+            background: #1a2031;
+            padding: 28px;
+            border: 1px solid #2b3044;
+            border-radius: 8px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #9d89db;
+        }
+
+        .card .symbol {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #aeb1c1;
+            font-size: 13px;
+        }
+
+        .writing {
+            background: #0d101b;
+        }
+
+        .writing-item {
+            border-top: 1px solid #292d3c;
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .writing-item span {
+            color: #aeb1c1;
+            font-size: 13px;
+        }
+
+        .contact {
+            background: #151a29;
+            text-align: center;
+        }
+
+        .contact p {
+            color: #bfc0ce;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 12px;
+            color: #85899a;
+            border-top: 1px solid #292d3c;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 20px 6%;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding: 70px 8%;
+                min-height: 550px;
+            }
+
+            section {
+                padding: 65px 8%;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .writing-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">✦ Starry Mountain</div>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#interests">Interests</a>
+            <a href="#projects">Projects</a>
+            <a href="#writing">Writing</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">WELCOME TO MY LITTLE UNIVERSE</div>
+
+            <h1>
+                Hello, I'm<br>
+                <span>Kashinath Sanal.</span>
+            </h1>
+
+            <p>
+                A curious mind navigating the worlds of technology,
+                creativity, cinema, literature and ideas.
+                Always learning, questioning and building something.
+            </p>
+
+            <a href="#about" class="button">Explore my world ↗</a>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="section-label">01 — A LITTLE ABOUT ME</div>
+        <h2>Curiosity is my compass.</h2>
+
+        <p class="intro">
+            I'm a computer science student, an aspiring technologist,
+            a film enthusiast and someone fascinated by the endless
+            possibilities of human imagination.
+
+            I enjoy exploring ideas, understanding how things work,
+            discovering new perspectives and transforming thoughts
+            into meaningful creations.
+
+            This website is a collection of my journey —
+            my experiences, interests, experiments and everything
+            in between.
+        </p>
+    </section>
+
+    <section class="interests" id="interests">
+        <div class="section-label">02 — THINGS I LOVE</div>
+        <h2>My universe of interests.</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="symbol">⌘</div>
+                <h3>Technology</h3>
+                <p>
+                    Software, programming, artificial intelligence,
+                    innovation and building things that matter.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="symbol">🎬</div>
+                <h3>Cinema</h3>
+                <p>
+                    Films, storytelling, filmmaking, visual language
+                    and the art of understanding cinema.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="symbol">📚</div>
+                <h3>Books & Knowledge</h3>
+                <p>
+                    Reading, learning, philosophy, history and
+                    discovering different ways of looking at life.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="symbol">✍️</div>
+                <h3>Writing</h3>
+                <p>
+                    Essays, personal reflections, observations
+                    and ideas worth exploring.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="symbol">🌌</div>
+                <h3>Ideas & Thinking</h3>
+                <p>
+                    Questioning assumptions, exploring possibilities
+                    and developing an independent perspective.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="symbol">🎨</div>
+                <h3>Creativity</h3>
+                <p>
+                    Art, aesthetics, design, imagination and
+                    the intersection of creativity and technology.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-label">03 — WHAT I'M BUILDING</div>
+        <h2>Ideas taking shape.</h2>
+
+        <p class="intro">
+            I believe in learning by building.
+            Here are some of the projects and experiments
+            that are part of my journey.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="symbol">📖</div>
+                <h3>Lupus</h3>
+                <p>A personal library application.</p>
+            </div>
+
+            <div class="card">
+                <div class="symbol">✏️</div>
+                <h3>Pencil</h3>
+                <p>A space for notes, thoughts and ideas.</p>
+            </div>
+
+            <div class="card">
+                <div class="symbol">☁️</div>
+                <h3>Bright Clouds</h3>
+                <p>
+                    A long-term creative technology vision
+                    bringing creativity, knowledge and technology together.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="writing" id="writing">
+        <div class="section-label">04 — WORDS & THOUGHTS</div>
+        <h2>Things I've written.</h2>
+
+        <p class="intro">
+            A collection of essays, observations, reflections
+            and ideas shared through my writing platforms.
+        </p>
+
+        <div style="margin-top:35px;">
+
+            <div class="writing-item">
+                <h3>My Essays</h3>
+                <span>Personal writing and reflections ↗</span>
+            </div>
+
+            <div class="writing-item">
+                <h3>Medium</h3>
+                <span>Articles and explorations ↗</span>
+            </div>
+
+            <div class="writing-item">
+                <h3>Substack</h3>
+                <span>Notes, newsletters and ideas ↗</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="section-label">05 — FIND ME</div>
+        <h2>Let's connect.</h2>
+
+        <p>
+            Interested in ideas, conversations, creativity
+            or building something interesting?
+        </p>
+
+        <a href="mailto:your-email@example.com" class="button">
+            Say hello ↗
+        </a>
+    </section>
+
+    <footer>
+        <p>© 2027 Kashinath Sanal · Starry Mountain</p>
+        <p style="margin-top:5px;">
+            A little universe of my own. ✦
+        </p>
+    </footer>
+
+</body>
+</html>
