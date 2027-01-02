@@ -1,85 +1,76 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The personal website of Kashinath Sanal — exploring technology, cinema, books, ideas, creativity, projects and writing.">
+    <meta name="author" content="Kashinath Sanal">
     <title>Starry Mountain | Kashinath Sanal</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             background: #0d101b;
             color: #eeeef5;
             font-family: 'DM Sans', sans-serif;
             line-height: 1.7;
+            min-height: 100vh;
         }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+        a { color: inherit; text-decoration: none; }
 
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 24px;
             padding: 25px 8%;
             border-bottom: 1px solid #24283a;
+            background: #0d101b;
         }
 
         .logo {
             font-family: 'Playfair Display', serif;
             font-size: 24px;
             color: #d6c5ff;
+            white-space: nowrap;
         }
 
         .nav-links {
             display: flex;
-            gap: 28px;
+            flex-wrap: wrap;
+            gap: 25px;
             font-size: 13px;
             color: #b9bac9;
         }
 
-        .nav-links a:hover {
-            color: white;
+        .nav-links a {
+            cursor: pointer;
+            transition: color .2s;
         }
 
+        .nav-links a:hover,
+        .nav-links a.active { color: #d6c5ff; }
+
         .hero {
-            min-height: 650px;
+            min-height: 510px;
             display: flex;
             align-items: center;
             padding: 80px 12%;
             background:
-                linear-gradient(90deg, #0d101b 5%, rgba(13,16,27,.85) 55%, rgba(13,16,27,.3)),
+                linear-gradient(90deg, #0d101b 5%, rgba(13,16,27,.82) 58%, rgba(13,16,27,.25)),
                 url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1800')
                 center/cover;
         }
 
-        .hero-content {
-            max-width: 700px;
-        }
-
-        .eyebrow {
-            color: #bba4ff;
-            letter-spacing: 4px;
-            font-size: 11px;
-            margin-bottom: 24px;
-        }
+        .hero-content { max-width: 760px; }
 
         h1 {
             font-family: 'Playfair Display', serif;
@@ -88,35 +79,15 @@
             margin-bottom: 22px;
         }
 
-        h1 span {
-            color: #bba4ff;
-        }
+        h1 span { color: #bba4ff; }
 
         .hero p {
             color: #c2c3d0;
-            max-width: 520px;
-            font-size: 16px;
-            margin-bottom: 30px;
+            max-width: 560px;
+            font-size: 15px;
         }
 
-        .button {
-            display: inline-block;
-            padding: 12px 25px;
-            border: 1px solid #a995e8;
-            border-radius: 5px;
-            color: #e1d6ff;
-            font-size: 13px;
-            transition: .3s;
-        }
-
-        .button:hover {
-            background: #a995e8;
-            color: #10101b;
-        }
-
-        section {
-            padding: 85px 12%;
-        }
+        section { padding: 80px 12%; }
 
         .section-label {
             color: #bba4ff;
@@ -131,14 +102,9 @@
             margin-bottom: 20px;
         }
 
-        .intro {
-            color: #bfc0ce;
-            max-width: 700px;
-        }
+        .intro { color: #bfc0ce; max-width: 760px; }
 
-        .interests {
-            background: #121625;
-        }
+        .interests { background: #121625; }
 
         .grid {
             display: grid;
@@ -155,30 +121,16 @@
             transition: .3s;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: #9d89db;
-        }
-
-        .card .symbol {
-            font-size: 27px;
-            margin-bottom: 15px;
-        }
-
+        .card:hover { transform: translateY(-5px); border-color: #9d89db; }
+        .card .symbol { font-size: 27px; margin-bottom: 15px; }
         .card h3 {
             font-family: 'Playfair Display', serif;
             font-size: 20px;
             margin-bottom: 10px;
         }
+        .card p { color: #aeb1c1; font-size: 13px; }
 
-        .card p {
-            color: #aeb1c1;
-            font-size: 13px;
-        }
-
-        .writing {
-            background: #0d101b;
-        }
+        .writing { background: #0d101b; }
 
         .writing-item {
             border-top: 1px solid #292d3c;
@@ -188,20 +140,60 @@
             gap: 20px;
         }
 
-        .writing-item span {
-            color: #aeb1c1;
-            font-size: 13px;
-        }
+        .writing-item span { color: #aeb1c1; font-size: 13px; }
 
         .contact {
             background: #151a29;
             text-align: center;
+            padding-top: 65px;
+            padding-bottom: 65px;
         }
 
-        .contact p {
-            color: #bfc0ce;
-            margin-bottom: 25px;
+        .contact p { color: #bfc0ce; margin-bottom: 25px; }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin: 18px 0 28px;
         }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid #34394f;
+            border-radius: 50%;
+            transition: .25s;
+        }
+
+        .social-links a:hover {
+            border-color: #bba4ff;
+            background: #25213a;
+            transform: translateY(-3px);
+        }
+
+        .social-links img {
+            width: 21px;
+            height: 21px;
+            filter: invert(88%) sepia(12%) saturate(500%) hue-rotate(210deg);
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            border: 1px solid #a995e8;
+            border-radius: 5px;
+            color: #e1d6ff;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .button:hover { background: #a995e8; color: #10101b; }
 
         footer {
             text-align: center;
@@ -211,207 +203,226 @@
             border-top: 1px solid #292d3c;
         }
 
-        @media (max-width: 700px) {
+        /* Only the selected page is displayed. */
+        .page { display: none; }
+        .page.active { display: block; }
+        #home.page.active { display: block; }
+
+        .page-heading { min-height: 300px; }
+
+        @media (max-width: 760px) {
             nav {
+                align-items: flex-start;
+                flex-direction: column;
                 padding: 20px 6%;
+                gap: 14px;
             }
 
-            .nav-links {
-                gap: 12px;
-                font-size: 11px;
-            }
+            .nav-links { gap: 15px; font-size: 12px; }
 
             .hero {
                 padding: 70px 8%;
-                min-height: 550px;
+                min-height: 430px;
+                background-position: 58% center;
             }
 
-            section {
-                padding: 65px 8%;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .writing-item {
-                flex-direction: column;
-                gap: 5px;
-            }
+            section { padding: 65px 8%; }
+            .grid { grid-template-columns: 1fr; }
+            .writing-item { flex-direction: column; gap: 5px; }
+            h2 { font-size: 31px; }
         }
     </style>
 </head>
 
 <body>
-
     <nav>
-        <div class="logo"> Starry Mountain</div>
+        <a class="logo" href="#home" data-page="home">✦ Starry Mountain</a>
 
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#interests">Interests</a>
-            <a href="#projects">Projects</a>
-            <a href="#writing">Writing</a>
+        <div class="nav-links" aria-label="Main navigation">
+            <a href="#home" data-page="home" class="active">Home</a>
+            <a href="#about" data-page="about">About</a>
+            <a href="#interests" data-page="interests">Interests</a>
+            <a href="#projects" data-page="projects">Projects</a>
+            <a href="#writing" data-page="writing">Writing</a>
         </div>
     </nav>
 
-    <header class="hero">
-        <div class="hero-content">
+    <main>
+        <!-- The landing page: this is the only page shown on first visit. -->
+        <div id="home" class="page active">
+            <header class="hero">
+                <div class="hero-content">
+                    <h1><span>Kashinath Sanal.</span></h1>
+                    <p>
+                        CSE Student | Aspiring Software Developer | AI and Tech Enthusiast |
+                        Film and Book Lover | Budding Writer
+                    </p>
+                </div>
+            </header>
+
+            <section class="contact">
+                <h2>Let's connect.</h2>
+                <p>
+                    Interested in ideas, conversations, creativity
+                    or building something interesting?
+                </p>
+
+                <h3>Find me</h3>
+                <div class="social-links">
+                    <a href="https://github.com/kashinath-sanal" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/github.svg" alt="GitHub">
+                    </a>
+                    <a href="https://www.linkedin.com/in/kashinathsanal" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg" alt="LinkedIn">
+                    </a>
+                    <a href="https://medium.com/@kashinathsanal" target="_blank" rel="noopener noreferrer" aria-label="Medium">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/medium.svg" alt="Medium">
+                    </a>
+                    <a href="https://kashinathsanal.substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/substack.svg" alt="Substack">
+                    </a>
+                    <a href="https://letterboxd.com/dearcinemadiary/" target="_blank" rel="noopener noreferrer" aria-label="Letterboxd">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/letterboxd.svg" alt="Letterboxd">
+                    </a>
+                </div>
+
+                <a href="mailto:kashinathsanalkumar@gmail.com" class="button">Say hello ↗</a>
+            </section>
+        </div>
+
+        <section id="about" class="page page-heading">
             
+            <h2>ABOUT ME</h2>
+            <p class="intro">
+                I'm a computer science student, an aspiring technologist,
+                a film enthusiast and someone fascinated by the endless
+                possibilities of human imagination.
+                <br><br>
+                I enjoy exploring ideas, understanding how things work,
+                discovering new perspectives and transforming thoughts
+                into meaningful creations.
+                <br><br>
+                This website is a collection of my journey —
+                my experiences, interests, experiments and everything
+                in between.
+            </p>
+        </section>
 
-            <h1>
-               
-                <span>Kashinath Sanal.</span>
-            </h1>
+        <section id="interests" class="page interests">
+            
+            <h2>My universe of interests.</h2>
 
-            <p>
-                 CSE Student | Aspiring Software Developer | AI and Tech Enthusiast | 
-                 Film and Book Lover | Budding Writer
-               
+            <div class="grid">
+                <div class="card">
+                    <div class="symbol">⌘</div>
+                    <h3>Technology</h3>
+                    <p>Software, programming, artificial intelligence, innovation and building things that matter.</p>
+                </div>
+                <div class="card">
+                    <div class="symbol">🎬</div>
+                    <h3>Cinema</h3>
+                    <p>Films, storytelling, filmmaking, visual language and the art of understanding cinema.</p>
+                </div>
+                <div class="card">
+                    <div class="symbol">📚</div>
+                    <h3>Books & Knowledge</h3>
+                    <p>Reading, learning, philosophy, history and discovering different ways of looking at life.</p>
+                </div>
+                <div class="card">
+                    <div class="symbol">✍️</div>
+                    <h3>Writing</h3>
+                    <p>Essays, personal reflections, observations and ideas worth exploring.</p>
+                </div>
+                <div class="card">
+                    <div class="symbol">🌌</div>
+                    <h3>Ideas & Thinking</h3>
+                    <p>Questioning assumptions, exploring possibilities and developing an independent perspective.</p>
+                </div>
+                <div class="card">
+                    <div class="symbol">🎨</div>
+                    <h3>Creativity</h3>
+                    <p>Art, aesthetics, design, imagination and the intersection of creativity and technology.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="page page-heading">
+            
+            <h2>Projects & Experiments</h2>
+            <p class="intro">
+                A growing collection of my technical projects, creative experiments
+                and ideas in progress. I'll be adding project details here as they take shape.
+            </p>
+        </section>
+
+        <section id="writing" class="page writing">
+            
+            <h2>Things I've written.</h2>
+            <p class="intro">
+                A collection of essays, observations, reflections
+                and ideas shared through my writing platforms.
             </p>
 
-            <a href="#about" class="button">Explore my world ↗</a>
-        </div>
-    </header>
-
-    <section id="about">
-        <div class="section-label">01 — A LITTLE ABOUT ME</div>
-        <h2>Curiosity is my compass.</h2>
-
-        <p class="intro">
-            I'm a computer science student, an aspiring technologist,
-            a film enthusiast and someone fascinated by the endless
-            possibilities of human imagination.
-
-            I enjoy exploring ideas, understanding how things work,
-            discovering new perspectives and transforming thoughts
-            into meaningful creations.
-
-            This website is a collection of my journey —
-            my experiences, interests, experiments and everything
-            in between.
-        </p>
-    </section>
-
-    <section class="interests" id="interests">
-        <div class="section-label">02 — THINGS I LOVE</div>
-        <h2>My universe of interests.</h2>
-
-        <div class="grid">
-
-            <div class="card">
-                <div class="symbol">⌘</div>
-                <h3>Technology</h3>
-                <p>
-                    Software, programming, artificial intelligence,
-                    innovation and building things that matter.
-                </p>
+            <div style="margin-top:35px;">
+                <div class="writing-item">
+                    <h3>My Essays</h3>
+                    <span>Personal writing and reflections ↗</span>
+                </div>
+                <div class="writing-item">
+                    <h3><a href="https://medium.com/@kashinathsanal" target="_blank" rel="noopener noreferrer">Medium ↗</a></h3>
+                    <span>Articles and explorations</span>
+                </div>
+                <div class="writing-item">
+                    <h3><a href="https://kashinathsanal.substack.com" target="_blank" rel="noopener noreferrer">Substack ↗</a></h3>
+                    <span>Notes, newsletters and ideas</span>
+                </div>
             </div>
+        </section>
+    </main>
 
-            <div class="card">
-                <div class="symbol">🎬</div>
-                <h3>Cinema</h3>
-                <p>
-                    Films, storytelling, filmmaking, visual language
-                    and the art of understanding cinema.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="symbol">📚</div>
-                <h3>Books & Knowledge</h3>
-                <p>
-                    Reading, learning, philosophy, history and
-                    discovering different ways of looking at life.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="symbol">✍️</div>
-                <h3>Writing</h3>
-                <p>
-                    Essays, personal reflections, observations
-                    and ideas worth exploring.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="symbol">🌌</div>
-                <h3>Ideas & Thinking</h3>
-                <p>
-                    Questioning assumptions, exploring possibilities
-                    and developing an independent perspective.
-                </p>
-            </div>
-
-            <div class="card">
-                <div class="symbol">🎨</div>
-                <h3>Creativity</h3>
-                <p>
-                    Art, aesthetics, design, imagination and
-                    the intersection of creativity and technology.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-   
-    <section class="writing" id="writing">
-        <div class="section-label">04 — WORDS & THOUGHTS</div>
-        <h2>Things I've written.</h2>
-
-        <p class="intro">
-            A collection of essays, observations, reflections
-            and ideas shared through my writing platforms.
-        </p>
-
-        <div style="margin-top:35px;">
-
-            <div class="writing-item">
-                <h3>My Essays</h3>
-                <span>Personal writing and reflections ↗</span>
-            </div>
-
-            <div class="writing-item">
-                <h3>Medium</h3>
-                <span>Articles and explorations ↗</span>
-            </div>
-
-            <div class="writing-item">
-                <h3>Substack</h3>
-                <span>Notes, newsletters and ideas ↗</span>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="contact">
-        
-        <h2>Let's connect.</h2>
-
-        <p>
-            Interested in ideas, conversations, creativity
-            or building something interesting?
-            <h2>Find me</h2>
-<p>
-  <a href="https://github.com/kashinath-sanal"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/github.svg" alt="GitHub" width="28"></a>
-  <a href="https://www.linkedin.com/in/kashinathsanal"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg" alt="LinkedIn" width="28"></a>
-  <a href="https://medium.com/@kashinathsanal"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/medium.svg" alt="Medium" width="28"></a>
-  <a href="https://kashinathsanal.substack.com"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/substack.svg" alt="Substack" width="28"></a>
-  <a href="https://letterboxd.com/dearcinemadiary/"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/letterboxd.svg" alt="Letterboxd" width="28"></a>
-</p>
-        </p>
-
-        <a href="mailto:kashinathsanalkumar@gmail.com" class="button">
-            Say hello ↗
-        </a>
-    </section>
-     
     <footer>
         <p>© 2027 Kashinath Sanal · Starry Mountain</p>
-       
     </footer>
 
+    <script>
+        const pageLinks = document.querySelectorAll('[data-page]');
+        const pages = document.querySelectorAll('.page');
+
+        function showPage(pageId) {
+            const targetPage = document.getElementById(pageId);
+
+            // Ignore invalid page names rather than hiding the whole website.
+            if (!targetPage || !targetPage.classList.contains('page')) return;
+
+            pages.forEach(page => page.classList.remove('active'));
+            targetPage.classList.add('active');
+
+            pageLinks.forEach(link => {
+                const isActive = link.dataset.page === pageId;
+                link.classList.toggle('active', isActive);
+
+                if (link.closest('.nav-links')) {
+                    if (isActive) link.setAttribute('aria-current', 'page');
+                    else link.removeAttribute('aria-current');
+                }
+            });
+
+            history.replaceState(null, '', pageId === 'home' ? location.pathname : '#' + pageId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        pageLinks.forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                showPage(link.dataset.page);
+            });
+        });
+
+        // Support direct links such as yoursite/#about.
+        const initialPage = location.hash.replace('#', '');
+        if (initialPage && document.getElementById(initialPage)?.classList.contains('page')) {
+            showPage(initialPage);
+        }
+    </script>
 </body>
 </html>
